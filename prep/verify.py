@@ -55,8 +55,10 @@ async def main():
   checks['original_template_sandbox_assets_and_controls']=True
   await page.screenshot(path=str(QA/'template.png'),full_page=False)
   await page.click('#btn-view');expected=(ROOT/'本人視覺化分析.txt').read_text().strip() if (ROOT/'本人視覺化分析.txt').exists() else ''
-  assert await page.locator('#v-analysis').input_value()==expected;assert not await page.locator('#declared').is_checked()
-  checks['provided_analysis_preserved_and_declaration_unchecked']=True
+  assert await page.locator('#v-analysis').input_value()==expected
+  packaged=json.loads(re.search(r'<script id="a4dr-state" type="application/json">(.*?)</script>',(ROOT.parent/'A4dr_112306034_潘振軒.html').read_text(),re.S).group(1))
+  assert await page.locator('#declared').is_checked()==packaged['declared']
+  checks['provided_analysis_and_declaration_match_package']=True
   checks['page_errors']=errors
   assert not errors,errors
   await browser.close()
