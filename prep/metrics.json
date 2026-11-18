@@ -1,0 +1,32 @@
+{
+  "n": 3484,
+  "dim": 768,
+  "spriteCols": 64,
+  "spriteSize": 96,
+  "metrics": {
+    "EO": {
+      "count": 1742,
+      "pca_variance": 0.4604837894439697,
+      "recall10_umap": 0.6568312284730196,
+      "recall10_pca": 0.21877152698048222,
+      "clusters": 8
+    },
+    "IR": {
+      "count": 1742,
+      "pca_variance": 0.3306007385253906,
+      "recall10_umap": 0.6055683122847303,
+      "recall10_pca": 0.19391504018369693,
+      "clusters": 8
+    }
+  },
+  "sources": {
+    "vectors_sha256": "0e20c430946a0b0d446cd92171536c06de2d5fc89d49950d949e06d3bd6951da",
+    "metadata_sha256": "aed0e71f7776198a1aeadf29629acfcd5c474e07b56a56c6bfa4b9fbad940f8b"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0",
+    "scikit-learn": "1.9.1"
+  }
+}
