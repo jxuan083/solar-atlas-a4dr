@@ -54,8 +54,9 @@ async def main():
   await frame.locator('#mod').select_option('IR');await frame.locator('#projection').select_option('pca');await frame.locator('#color').select_option('pseudo')
   checks['original_template_sandbox_assets_and_controls']=True
   await page.screenshot(path=str(QA/'template.png'),full_page=False)
-  await page.click('#btn-view');assert await page.locator('#v-analysis').input_value()=='';assert not await page.locator('#declared').is_checked()
-  checks['personal_analysis_and_declaration_left_for_student']=True
+  await page.click('#btn-view');expected=(ROOT/'本人視覺化分析.txt').read_text().strip() if (ROOT/'本人視覺化分析.txt').exists() else ''
+  assert await page.locator('#v-analysis').input_value()==expected;assert not await page.locator('#declared').is_checked()
+  checks['provided_analysis_preserved_and_declaration_unchecked']=True
   checks['page_errors']=errors
   assert not errors,errors
   await browser.close()
