@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solar Atlas｜太陽能板影像探索</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/d3@7"></script></head><body>
+<header><div><p class="eyebrow">A4 / EMBEDDING EXPLORER</p><h1>Solar Atlas<span>太陽能板影像探索</span></h1></div><p class="intro">從投影回到影像，檢查視覺相似性與資料分布。<br>每個點代表一張照片；影像含瑕疵，不代表每片面板皆有瑕疵。</p></header>
+<div id="status" role="status">正在載入影像索引與投影…</div>
+<main hidden><section class="controls" aria-label="探索條件">
+<label>影像模態<select id="mod"><option>EO</option><option>IR</option></select></label>
+<label>投影方法<select id="projection"><option value="umap">UMAP</option><option value="pca">PCA</option></select></label>
+<label>著色依據<select id="color"><option value="split">訓練 / 測試</option><option value="label">影像瑕疵標籤</option><option value="cluster">K-means 群組</option><option value="pseudo">偽彩色指標</option><option value="trainSim">與訓練集的相似度</option></select></label>
+<label>資料分割<select id="split"><option value="all">全部</option><option value="train">訓練集</option><option value="test">測試集</option></select></label>
+<label>影像標籤<select id="label"><option value="all">全部</option><option value="normal">無瑕疵標註</option><option value="defect">有瑕疵標註</option><option value="unknown">未知（測試集）</option></select></label>
+<label class="search">搜尋影像編號<input id="search" type="search" placeholder="例如 train_0001" autocomplete="off"></label>
+<button id="reset">重設全部</button></section>
+<div class="workspace"><section class="map-panel"><div class="section-head"><h2 id="map-title">影像投影</h2><div><button id="pan" aria-pressed="true">平移 / 縮放</button><button id="brush" aria-pressed="false">框選統計</button><button id="clear">清除框選</button><button id="fit">還原視角</button></div></div>
+<div id="legend" aria-label="圖例"></div><div id="plot"><svg id="chart" viewBox="0 0 860 540" role="img" aria-label="影像降維散佈圖"></svg><div id="tooltip" hidden></div></div>
+<p class="caption" id="projection-note"></p><p class="caption">滾輪縮放、拖曳平移；切換框選後拖出矩形。點選散點或下方圖片可檢視影像與高維近鄰。兩種模態獨立投影，座標不能互相比較。</p>
+<div class="section-head"><h2>目前範圍的影像</h2><span id="gallery-count"></span></div><div id="gallery" class="gallery"></div><div class="pager"><button id="prev">上一頁</button><span id="page-count"></span><button id="next">下一頁</button></div>
+</section><aside><section><p class="eyebrow">SELECTION</p><div id="summary" aria-live="polite"></div><h3>影像標籤組成</h3><div id="bars"></div><p class="caption">瑕疵比例只以有標註的訓練影像為分母。測試集不視為正常；框選及搜尋會同步更新。</p></section>
+<section id="detail"><h2>選一張影像</h2><p>點擊散點或縮圖，查看原始向量的五個最近鄰。也可用下方圖片按鈕以鍵盤操作。</p></section></aside></div>
+<details class="methods"><summary>方法、比較與讀圖限制</summary><div id="method-content"></div><p>UMAP：n_neighbors=15、min_dist=0.1、metric=cosine、random_state=0，沿用既有完整資料的分模態投影。PCA 與 K-means 在同模態的全部影像上擬合；這是探索式分析，未宣稱獨立測試效能。K-means 使用 L2 正規化後的 768 維特徵，k=8、random_state=42、n_init=20。群組編號只是識別碼，沒有大小排序意義。</p><p>近鄰以同模態完整資料的原始 768 維向量 cosine 計算，排除自身；前五名不隨篩選條件改變。與訓練集相似度則限定訓練候選，同樣排除自身。UMAP 群間距離、群面積及方向沒有直接語意；相似影像可能來自拍攝背景與色調，不能據此推論瑕疵因果。偽彩色指標僅為啟發式色差門檻，並非人工真值。</p><p>來源：<a href="https://www.aidea-web.tw/topic/3c8ec48b-0dff-4b14-9b5e-d91bbb98c699" target="_blank" rel="noopener">AI CUP 太陽能板競賽</a>；<a href="https://huggingface.co/facebook/dinov2-small" target="_blank" rel="noopener">DINOv2-small</a>；<a href="https://umap-learn.readthedocs.io/en/latest/parameters.html" target="_blank" rel="noopener">UMAP 參數文件</a>。資料僅供已獲授權的課堂繳交，請勿再散布。</p></details>
+</main><script src="app.js"></script></body></html>
