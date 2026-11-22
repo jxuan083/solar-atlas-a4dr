@@ -35,3 +35,7 @@
 ## 3.4 比較圖補上（2026-11-22）
 
 3.4 原本只有文字與數值，沒用到老師開放的並排投影圖版面。新增 `prep/shots.py`：取既有 `qa/observe-{EO,IR}-{umap,pca}.png`，合成 EO、IR 各一張 UMAP 與 PCA 並排圖，標上降維參數、Recall@10、PCA 解釋變異與訓練／測試圖例，並註明 Recall@10 不是分類正確率。`package.py` 轉成 WebP data URI 填入 `prep.shots`，cmp 文字加一句指向這兩張圖。打包檔 7.59 MiB，Chromium 驗證兩張圖在報告與預覽都載入、零 page error。圖為既有投影的重繪，沒有新算任何模型結果。
+
+## 公開 repo 與 1.3 連結（2026-11-22）
+
+依使用者指示建立 public repo `jxuan083/solar-atlas-a4dr`，只推程式與說明；`site/data.json`、`site/thumbs.jpg`、`qa/`、打包 HTML 皆由 .gitignore 排除。推送前確認 git 全部歷史僅含上列程式與文件，最大 blob 10 KB，從未出現資料檔或縮圖。1.3 的 repo 欄填入網址並註明不含競賽影像、縮圖與高維向量。
