@@ -13,7 +13,7 @@
 
 自動化腳本 `prep/verify.py`；原始檢查結果及截圖在不納入 git 的 `qa/`。
 
-未取得 `A4dr_embedding_dr.md`，以上依本機 `A4dr_template.html` 驗收；未驗證額外正式規定與截止日。作品需要連網取得 D3 CDN，並非完全離線作品。
+課程未釋出 `A4dr_embedding_dr.md`（2026-11-22 使用者確認），以上依 `A4dr_template.html` 的規定驗收。作品需要連網取得 D3 CDN，並非完全離線作品。
 
 ## 使用者分析草稿填入後
 
