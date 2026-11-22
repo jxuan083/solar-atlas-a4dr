@@ -18,6 +18,6 @@ python3 -m http.server 8744 --bind 127.0.0.1
 
 使用者提供的觀察保存在 `本人視覺化分析.txt`，已依本人要求潤飾並填入模板。使用者已明確要求勾選聲明，因此最終版以 `python3 prep/package.py --confirm-declaration` 產生；預設打包仍不自動勾選。AI 使用紀錄如實保留。
 
-Moodle 另有正式規定 `A4dr_embedding_dr.md` 與截止日期，本機目前未取得，需核對。
+課程未釋出獨立的 `A4dr_embedding_dr.md`（2026-11-22 使用者確認），規定以 `A4dr_template.html` 的說明文字為準：繳交物是模板下載的單一 `A4dr_學號_姓名.html`，不另壓 zip；截止日依 Moodle 公告。
 
 個人見解依使用者提供內容，AI 協助校對與文字潤飾。課堂用途授權已由使用者於 2026-11-18 確認；資料及縮圖不加入 git、不公開部署。
