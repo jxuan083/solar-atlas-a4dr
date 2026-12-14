@@ -7,6 +7,7 @@ let data,rows,visible=[],active=[],selection=null,selected=null,page=0,mode='pan
 const W=860,H=540,P=35, PAGE=24;
 let svg,layer,dots,brushLayer,zoom,brush,x,y;
 function text(tag,s){const e=document.createElement(tag);e.textContent=s;return e;}
+function place(event){const t=$('tooltip'),b=$('plot').getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;let x=event.clientX-b.left+14,y=event.clientY-b.top+14;if(x+w>b.width)x-=w+28;if(y+h>b.height)y-=h+28;t.style.transform=`translate(${Math.max(4,x)}px,${Math.max(4,y)}px)`;}
 function thumb(r){const e=document.createElement('span');e.className='thumb';e.style.backgroundPosition=`-${(r.i%64)*96}px -${Math.floor(r.i/64)*96}px`;e.setAttribute('role','img');e.setAttribute('aria-label',r.id+' 的影像縮圖');return e;}
 function color(r){const key=$('color').value;return key==='cluster'?d3.schemeTableau10[r.cluster]:key==='trainSim'?d3.interpolateYlOrBr(Math.max(0,Math.min(1,(1-r.trainSim)/.3))):pal[String(r[key])];}
 function coords(r){return r[$('projection').value];}
@@ -19,7 +20,7 @@ function draw(reset=true){
  const unit=Math.min((W-2*P)/(ex[1]-ex[0]||1),(H-2*P)/(ey[1]-ey[0]||1)),cx=(ex[0]+ex[1])/2,cy=(ey[0]+ey[1])/2;
  x=d3.scaleLinear().domain([cx-(W/2-P)/unit,cx+(W/2-P)/unit]).range([P,W-P]);y=d3.scaleLinear().domain([cy-(H/2-P)/unit,cy+(H/2-P)/unit]).range([H-P,P]);
  if(reset){svg.call(zoom.transform,d3.zoomIdentity);brushLayer.call(brush.move,null);}
- dots=layer.selectAll('circle').data(visible,r=>r.i).join('circle').attr('class','dot').attr('cx',r=>x(coords(r)[0])).attr('cy',r=>y(coords(r)[1])).attr('r',3.7/transform.k).attr('fill',color).on('click',(event,r)=>{if(mode==='pan'){selected=r;detail();update();}}).on('mouseenter',(_,r)=>{$('tooltip').hidden=false;$('tooltip').textContent=`${r.id} · ${labels[r.label]}`;}).on('mouseleave',()=>{$('tooltip').hidden=true;});
+ dots=layer.selectAll('circle').data(visible,r=>r.i).join('circle').attr('class','dot').attr('cx',r=>x(coords(r)[0])).attr('cy',r=>y(coords(r)[1])).attr('r',3.7/transform.k).attr('fill',color).on('click',(event,r)=>{if(mode==='pan'){selected=r;detail();update();}}).on('mouseenter',(event,r)=>{const t=$('tooltip');t.replaceChildren(thumb(r),text('b',r.file),text('small',`${r.split} · ${labels[r.label]}`));t.hidden=false;place(event);}).on('mousemove',place).on('mouseleave',()=>{$('tooltip').hidden=true;});
  $('map-title').textContent=`${$('mod').value} / ${$('projection').value.toUpperCase()} · ${visible.length.toLocaleString()} 張`;
  $('projection-note').textContent=$('projection').value==='umap'?'UMAP 1 × UMAP 2｜局部鄰近關係的二維近似；軸向與群間距離不代表特定物理量。':'PC1 × PC2｜主成分方向；各模態的兩軸解釋變異比例見下方方法比較。';
  legend();setMode(mode);update();
