@@ -1,7 +1,7 @@
 /* D3 handles projections' display, zoom and brush; all ML results are precomputed. */
 'use strict';
 const $=id=>document.getElementById(id);
-const labels={train:'訓練集',test:'測試集',normal:'無瑕疵標註',defect:'有瑕疵標註',unknown:'未知',true:'偽彩色指標＝是',false:'偽彩色指標＝否'};
+const labels={train:'訓練集',test:'測試集',normal:'無瑕疵標註',defect:'有瑕疵標註',unknown:'測試集（無標註）',true:'偽彩色指標＝是',false:'偽彩色指標＝否'};
 const pal={train:'#256a92',test:'#b05c23',normal:'#377359',defect:'#ae454b',unknown:'#89918b',true:'#a4792d',false:'#526b8a'};
 let data,rows,visible=[],active=[],selection=null,selected=null,page=0,mode='pan',transform;
 const W=860,H=540,P=35, PAGE=24;

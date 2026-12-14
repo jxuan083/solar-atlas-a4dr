@@ -80,8 +80,15 @@ svg{display:block;width:100%;height:auto;touch-action:none;max-height:600px}
 .gallery-box{margin-top:var(--space-xl);border-top:1px solid var(--ink);padding-top:var(--space-md)}
 .gallery-box>summary{cursor:pointer;list-style:none}
 .gallery-box>summary::-webkit-details-marker{display:none}
-.gallery-box>summary h2::after{content:'展開';font:500 12px/1 var(--sans);color:var(--accent);margin-left:var(--space-sm)}
-.gallery-box[open]>summary h2::after{content:'收合'}
+.gallery-box>summary{align-items:center;padding-block:var(--space-xs)}
+.toggle{display:flex;align-items:center;gap:var(--space-md)}
+.toggle-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 14px;border:1px solid var(--rule);border-radius:999px;font:500 13px/1 var(--sans);color:var(--ink);background:var(--paper);transition:background .15s,border-color .15s}
+.gallery-box>summary:hover .toggle-btn{background:var(--paper-2);border-color:var(--ink-2)}
+.gallery-box>summary:active .toggle-btn{transform:scale(.97)}
+.toggle-btn svg{width:12px;height:12px;transition:transform .25s var(--ease)}
+.gallery-box[open] .toggle-btn svg{transform:rotate(180deg)}
+.gallery-box .when-open,.gallery-box[open] .when-closed{display:none}
+.gallery-box[open] .when-open{display:inline}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--space-md) var(--space-sm);margin-top:var(--space-md);min-height:120px}
 .tile{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:4px;min-width:0;text-align:left}
 .tile .thumb{transition:transform .2s var(--ease)}
